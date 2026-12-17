@@ -33,3 +33,10 @@ try {
     http_response_code(500);
     exit('Lidhja me databazën dështoi. Kontrolloni konfigurimin.');
 }
+
+
+error_log('HOST: ' . ($host !== false && $host !== '' ? 'FOUND' : 'MISSING'));
+error_log('PORT: ' . ($port !== false && $port !== '' ? 'FOUND' : 'MISSING'));
+error_log('NAME: ' . ($dbname !== false && $dbname !== '' ? 'FOUND' : 'MISSING'));
+error_log('USER: ' . ($username !== false && $username !== '' ? 'FOUND' : 'MISSING'));
+error_log('PASS: ' . ($password !== false ? 'FOUND' : 'MISSING'));
