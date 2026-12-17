@@ -2,10 +2,10 @@
 declare(strict_types=1);
 
 // Ndryshoni këto të dhëna sipas konfigurimit tuaj MySQL.
-const DB_HOST = 'localhost';
-const DB_NAME = 'ademdb';
-const DB_USER = 'root';
-const DB_PASS = '';
+const DB_HOST = 'db.fr-roub1.bengt.wasmernet.com';
+const DB_NAME = 'db_9bceeebc';
+const DB_USER = 'user_689f556e';
+const DB_PASS = 'pw_maPGBx94Z7Ab9WQVrlKKKNRfdTXsryUo';
 const RESTAURANT_NAME = 'Restaurant';
 
 try {
