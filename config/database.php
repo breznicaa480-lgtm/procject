@@ -1,11 +1,35 @@
+
 <?php
 
-error_log("DATABASE FILE VERSION: TEST 123");
+error_log("DATABASE CONNECTION TEST");
 
-error_log("HOST: " . (getenv('DB_HOST') !== false ? "FOUND" : "MISSING"));
-error_log("PORT: " . (getenv('DB_PORT') !== false ? "FOUND" : "MISSING"));
-error_log("NAME: " . (getenv('DB_NAME') !== false ? "FOUND" : "MISSING"));
-error_log("USER: " . (getenv('DB_USERNAME') !== false ? "FOUND" : "MISSING"));
-error_log("PASS: " . (getenv('DB_PASSWORD') !== false ? "FOUND" : "MISSING"));
+$host = getenv('db.fr-roub1.bengt.wasmernet.com');
+$port = getenv('20184');
+$dbname = getenv('db_9bceeebc');
+$username = getenv('user_689f556e');
+$password = getenv('pw_maPGBx94Z7Ab9WQVrlKKKNRfdTXsryUo');
 
-exit("DATABASE TEST");
+try {
+
+    $pdo = new PDO(
+        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
+    );
+
+    error_log("MYSQL CONNECTION: SUCCESS");
+
+} catch (PDOException $e) {
+
+    error_log("MYSQL CONNECTION FAILED: " . $e->getMessage());
+
+    http_response_code(500);
+    exit("Gabim gjatë lidhjes me MySQL.");
+}
+
+const RESTAURANT_NAME = 'Restaurant';
